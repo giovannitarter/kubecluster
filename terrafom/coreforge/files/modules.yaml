@@ -1,0 +1,8 @@
+---
+machine:
+  kernel:
+    modules:
+      # LVM_THIN storage pools require this module
+      - name: dm-thin-pool
+      # ZFS storage pools require this module from the ZFS extension
+      - name: zfs

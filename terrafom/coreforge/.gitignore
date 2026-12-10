@@ -1,0 +1,10 @@
+
+config/
+secrets/
+output/
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+plan
