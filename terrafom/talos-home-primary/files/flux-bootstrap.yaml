@@ -60,5 +60,5 @@ cluster:
             #url: "ssh://git@github.com/giovannitarter/kubecluster.git"
             url: "ssh://git@github.com/giovannitarter/kubecfg.git"
             ref: "refs/heads/main"
-            path: "clusters/coreforge"
+            path: "clusters/talos-home-primary"
             pullSecret: "flux-system"

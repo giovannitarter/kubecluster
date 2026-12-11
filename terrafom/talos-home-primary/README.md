@@ -1,4 +1,25 @@
-# Terraform SOPS Decryption with Post-Quantum Cryptography
+# Talos Kubernetes Cluster on Proxmox
+
+This repository provisions a Talos Linux Kubernetes cluster on Proxmox using OpenTofu. It creates the virtual machines, applies the Talos configuration, bootstraps Kubernetes, and installs initial components including Cilium and the Flux operator. Sensitive bootstrap manifests are encrypted with SOPS.
+
+## Minimal cluster creation
+
+Run from the repository root:
+
+```sh
+export SOPS_AGE_KEY_FILE=/path/to/age/key.txt
+
+tofu init
+tofu plan -out plan -var-file=./secrets/secrets.tfvars
+tofu apply plan
+
+mkdir -p output
+tofu output -raw talosconfig > output/talosconfig
+tofu output -raw kubeconfig > output/kubeconfig
+export KUBECONFIG="$PWD/output/kubeconfig"
+```
+
+## SOPS decryption workaround
 
 The Terraform SOPS provider/module used by this configuration does not currently support the post-quantum (PQ) age recipient configured in `.sops.yaml`.
 
@@ -10,10 +31,11 @@ To work around this limitation, Terraform uses `scripts/sops-decrypt.py` through
   - No third-party Python packages are required; the script uses only the standard library.
 - **SOPS CLI** installed and available as `sops` in `PATH`.
   - The installed SOPS version must support the post-quantum age recipient used in `.sops.yaml`.
+- **age 1.4.0 or newer** installed and available in `PATH`.
 - **The matching private age key** available to SOPS, for example through:
   - `SOPS_AGE_KEY_FILE`, or
   - another SOPS-supported age key configuration.
-- **Terraform** installed.
+- **OpenTofu** installed.
 - **HashiCorp External provider** (`hashicorp/external`), declared in `providers.tf`.
 - Access to the encrypted files referenced by Terraform under `files/`.
 
@@ -21,7 +43,7 @@ If SOPS is installed under a different executable name or path, set `SOPS_BIN` b
 
 ```sh
 export SOPS_BIN=/path/to/sops
-terraform plan
+tofu plan
 ```
 
 ## How It Works

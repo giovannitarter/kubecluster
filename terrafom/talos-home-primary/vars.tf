@@ -2,13 +2,13 @@
 variable "cluster_name" {
   description = "A name to provide for the Talos cluster"
   type        = string
-  default     = "coreforge"
+  default     = "talos-home-primary"
 }
 
 variable "cluster_endpoint" {
   description = "The endpoint for the Talos cluster"
   type        = string
-  default = "https://coreforge.lan:6443"
+  default = "https://talos-home-primary.lan:6443"
 }
 
 variable "kube_vip" {
@@ -70,7 +70,7 @@ variable "nodes" {
     }))
 
   default = {
-    coreforgecp1 = {
+    talos-home-primary-cp1 = {
       type = "controlplane",
       pvenode = "pvelaptop",
       addr = "192.168.2.86",
