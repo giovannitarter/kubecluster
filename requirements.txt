@@ -7,7 +7,7 @@ charset-normalizer==3.4.3
 cryptography==46.0.1
 detect-secrets==1.5.0
 distlib==0.4.0
-filelock==3.19.1
+filelock==4.3.0
 git-filter-repo==2.47.0
 identify==2.6.14
 idna==3.10
